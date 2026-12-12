@@ -1,8 +1,15 @@
-# Three-ingredient recipe entry: writes the entry text to /output/entry.txt.
+"""Write the three-ingredient recipe entry to /output/entry.txt."""
+
 import os
 
-TEXT = "Cold rice, eggs, soy sauce: crisp the rice in a ripping-hot pan, pour soy round the edge so it caramelises, fold in soft egg — smoky, glossy, wok hei."
+ENTRY = "Cold rice, eggs, soy sauce: crisp the rice in a ripping-hot pan, splash soy round the edge to caramelise, fold in soft egg — smoky wok hei."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT)
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
+
+
+if __name__ == "__main__":
+    main()
